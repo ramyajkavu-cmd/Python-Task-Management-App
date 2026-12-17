@@ -68,9 +68,8 @@ class TaskActivity(db.Model):
 
 
 # Create database tables
-with app.app_context():
-    db.create_all()
-
+# with app.app_context():
+#     db.create_all()
 
 # Display all tasks, with search
 
