@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Reminders</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6fb;
+            padding: 30px;
+            color: #263247;
+        }
+
+        h1 {
+            color: #253858;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #253858;
+            color: white;
+        }
+
+        .overdue {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .upcoming {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .today {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Task Reminders</h1>
+
+    <a href="{{ url_for('home') }}">Back to Tasks</a>
+
+    {% if reminder_tasks %}
+
+    <table>
+        <tr>
+            <th>Task Title</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Due Date</th>
+            <th>Reminder</th>
+        </tr>
+
+        {% for task in reminder_tasks %}
+        <tr>
+            <td>{{ task.title }}</td>
+            <td>{{ task.priority }}</td>
+            <td>{{ task.status }}</td>
+            <td>{{ task.due_date.strftime('%d-%m-%Y') }}</td>
+
+            <td>
+                {% if task.due_date < today %}
+                    <span class="overdue">Overdue</span>
+
+                {% elif task.due_date == today %}
+                    <span class="today">Due Today</span>
+
+                {% else %}
+                    <span class="upcoming">Upcoming</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <h3>No pending reminders!</h3>
+
+    {% endif %}
+
+</body>
+</html>

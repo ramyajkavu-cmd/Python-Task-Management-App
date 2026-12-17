@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Activity History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #253858;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #253858;
+            color: white;
+        }
+
+        a {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Task Activity History</h1>
+
+    <a href="{{ url_for('home') }}">Back to Tasks</a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Task ID</th>
+            <th>Task Title</th>
+            <th>Action</th>
+            <th>Details</th>
+            <th>Activity Date</th>
+        </tr>
+
+        {% for activity in activities %}
+        <tr>
+            <td>{{ activity.id }}</td>
+            <td>{{ activity.task_id }}</td>
+            <td>{{ activity.task_title }}</td>
+            <td>{{ activity.action }}</td>
+            <td>{{ activity.details }}</td>
+            <td>{{ activity.activity_date.strftime('%d-%m-%Y %I:%M %p') }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
